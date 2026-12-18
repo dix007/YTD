@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>YTD — Gestion d’équipe</title>
+<meta name="claude:search" content="YTD est une application de gestion d’équipe de terrain : personnel, véhicules, missions, calendrier, alertes de conflit de planning. Interface de logiciel SaaS bleu nuit avec accent turquoise, connexion administrateur. Comparable à un petit logiciel de planification de flotte et de missions.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f4f9;--card:#fff;--ink:#0f1b33;--mut:#64708a;--line:#e1e5ee;--navy:#0b1630;--acc:#13a79a;--accb:#d9f3f0;--red:#d64545;--amb:#c77d06;--grn:#2e9e5b;--blu:#3a6fe0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0a1122;--card:#111c36;--ink:#e8edf8;--mut:#93a0bd;--line:#22304f;--accb:#0f3a3c;--navy:#060c1b}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0a1122;--card:#111c36;--ink:#e8edf8;--mut:#93a0bd;--line:#22304f;--accb:#0f3a3c;--navy:#060c1b}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:14px/1.5 Manrope,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);padding:7px 13px;border-radius:7px;transition:.15s}
+button:hover{border-color:var(--acc);color:var(--acc)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}.pri:hover{background:#0e8c81;color:#fff}.dng{color:var(--red)}.dng:hover{border-color:var(--red);color:var(--red)}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--card)}
+#app{display:flex;min-height:100%}
+aside{width:230px;background:var(--navy);color:#cfd8ee;padding:18px 12px;display:flex;flex-direction:column;gap:3px;flex:none;position:sticky;top:0;height:100vh}
+.logo{font-weight:800;font-size:26px;letter-spacing:.5px;color:#fff;padding:2px 10px 16px}.logo i{color:var(--acc);font-style:normal}
+aside button{background:none;border:0;color:inherit;text-align:left;padding:10px 12px;border-radius:8px;display:flex;justify-content:space-between}
+aside button:hover{background:#16264a;color:#fff}aside button.on{background:var(--acc);color:#fff;font-weight:600}
+.cnt{background:var(--red);color:#fff;border-radius:9px;font-size:11px;padding:0 7px}
+.col{flex:1;min-width:0}header{display:flex;gap:12px;align-items:center;padding:14px 24px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header h1{font-size:19px;margin:0;font-weight:800;white-space:nowrap}header input{max-width:320px;margin-left:auto}
+#burger{display:none}#menu{position:relative}#pm{position:absolute;right:0;top:110%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px;display:none;min-width:150px}
+#main{padding:22px 24px 60px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;box-shadow:0 1px 2px rgba(11,22,48,.05)}
+.stat b{display:block;font-size:28px;font-weight:800;line-height:1.1}.stat span{color:var(--mut);font-size:12.5px}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.card h3{margin:0 0 10px;font-size:15px}
+.tb{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;align-items:center}.tb select,.tb input{width:auto;min-width:140px}.tb .pri{margin-left:auto}
+.tw{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;min-width:640px}
+th{text-align:left;color:var(--mut);font-weight:600;font-size:12.5px;padding:10px 12px;border-bottom:1px solid var(--line)}td{padding:10px 12px;border-bottom:1px solid var(--line)}tr:last-child td{border:0}tbody tr:hover{background:var(--bg)}
+td .a{display:flex;gap:6px}td .a button{padding:3px 9px;font-size:12.5px}
+.b{display:inline-block;padding:1px 9px;border-radius:20px;font-size:12px;font-weight:600;background:var(--line);color:var(--mut)}
+.b.grn{background:#dff3e6;color:#1f7a45}.b.acc{background:var(--accb);color:var(--acc)}.b.amb{background:#fbefd5;color:var(--amb)}.b.red{background:#fbe0e0;color:var(--red)}.b.blu{background:#e1eafc;color:var(--blu)}
+.av{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;font-weight:600;margin-right:8px}
+.li{padding:8px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}.li:last-child{border:0}.li small{color:var(--mut);display:block}
+.bars{display:flex;gap:10px;align-items:flex-end;height:130px}.bars div{flex:1;text-align:center;font-size:12px;color:var(--mut)}.bars i{display:block;background:var(--acc);border-radius:4px 4px 0 0;min-height:3px;margin-bottom:4px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}.cal>div{background:var(--card);min-height:84px;padding:4px;font-size:12px}.cal .h{min-height:0;color:var(--mut);font-weight:600;text-align:center}.cal .o{opacity:.45}
+.cal button{display:block;width:100%;text-align:left;padding:1px 5px;margin-top:2px;font-size:11px;border:0;color:#fff;border-radius:4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.cal button:hover{color:#fff;opacity:.85}
+.bg-blu{background:var(--blu)}.bg-acc{background:var(--acc)}.bg-grn{background:var(--grn)}.bg-red{background:var(--red)}.bg-mut{background:var(--mut)}
+#ov{position:fixed;inset:0;background:rgba(5,10,25,.55);display:none;place-items:center;z-index:20;padding:12px}#ov.on{display:grid}
+#md{background:var(--card);border-radius:12px;width:min(680px,100%);max-height:92vh;overflow:auto;padding:20px}#md h2{margin:0 0 14px;font-size:18px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.f span{display:block;font-size:12.5px;color:var(--mut);margin-bottom:2px}.f.w{grid-column:1/-1}
+.chk{display:flex;flex-wrap:wrap;gap:4px 14px}.chk label{display:flex;gap:5px;align-items:center}.chk input{width:auto}
+.err{background:#fbe0e0;color:#a32727;padding:8px 10px;border-radius:7px;margin-top:10px;display:none}.err.on{display:block}
+.ft{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}dl{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;margin:0}dt{color:var(--mut)}dd{margin:0}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:8px;display:none;z-index:30}
+#login{min-height:100vh;display:grid;place-items:center;background:var(--navy);padding:16px}#login .card{width:min(380px,100%);padding:28px}#login .logo{padding:0 0 4px;color:var(--ink)}#login p{color:var(--mut);margin:0 0 16px}#login label{display:block;margin-bottom:12px}
+.empty{padding:26px;text-align:center;color:var(--mut)}[hidden]{display:none!important}
+@media(max-width:860px){aside{position:fixed;z-index:15;left:-250px;transition:.2s}aside.on{left:0}#burger{display:block}header,#main{padding-left:14px;padding-right:14px}.fg{grid-template-columns:1fr}dl{grid-template-columns:1fr}header input{max-width:none;min-width:0;flex:1}header h1{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="root"></div><div id="ov"><div id="md" role="dialog" aria-modal="true"></div></div><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9),KEY='ytd1';let D,V='dash',Q='',F={},calD=new Date(),authed=false;
+const sha=async s=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const iso=(n,h)=>{const d=new Date();d.setDate(d.getDate()+n);d.setHours(h,0,0,0);const p=x=>String(x).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'T'+p(h)+':00'};
+const NAV=[['dash','Tableau de bord'],['staff','Personnel'],['cars','Véhicules'],['missions','Missions'],['cal','Calendrier'],['hist','Historique et rapports'],['notifs','Notifications'],['settings','Paramètres']];
+const ST={dispo:'Disponible',mission:'En mission',conge:'En congé',indispo:'Indisponible'},SC={dispo:'grn',mission:'acc',conge:'amb',indispo:'red'};
+const CS={ok:'Opérationnel',rep:'En réparation',indispo:'Indisponible'},CC={ok:'grn',rep:'amb',indispo:'red'};
+const MC={'planifiée':'blu','en cours':'acc','terminée':'grn','annulée':'','en retard':'red'};
+function seed(){const P=(n,p,fn,tel,st)=>({id:uid(),n,p,fn,tel,adr:'',st,obs:'',add:iso(-60,9).slice(0,10)});
+const s=[P('Rakoto','Hery','Chef d’équipe','034 11 222 33','dispo'),P('Rabe','Miora','Technicienne','034 22 333 44','dispo'),P('Randria','Tojo','Chauffeur','033 33 444 55','dispo'),P('Andry','Lalaina','Ingénieur','032 44 555 66','conge'),P('Razafy','Fara','Technicienne','034 55 666 77','dispo'),P('Soa','Nirina','Chauffeur','033 66 777 88','dispo')];
+const c=[{id:uid(),mk:'Toyota Hilux',pl:'1234 TAB',ty:'Pick-up',seats:5,drv:'Randria Tojo',st:'ok',km:84200,mt:iso(-30,9).slice(0,10),obs:''},{id:uid(),mk:'Isuzu D-Max',pl:'5678 TBA',ty:'Pick-up',seats:5,drv:'',st:'ok',km:51000,mt:iso(-90,9).slice(0,10),obs:''},{id:uid(),mk:'Toyota Hiace',pl:'9012 TAC',ty:'Minibus',seats:12,drv:'Soa Nirina',st:'rep',km:132000,mt:iso(-10,9).slice(0,10),obs:'Freins'}];
+const M=(t,l,a,b,i,r,d,cr,st)=>({id:uid(),ref:'',title:t,lieu:l,adr:'',from:'Antananarivo',dest:l,desc:'',start:iso(a,8),end:iso(b,17),staff:i.map(x=>s[x].id),resp:s[r].id,driver:s[d].id,car:c[cr].id,st,rs:'',re:'',obs:'',report:''});
+const m=[M('Inspection réseau','Toamasina',-12,-9,[0,1,2],0,2,0,'terminée'),M('Maintenance antenne','Antsirabe',-1,2,[1,4,5],1,5,1,'planifiée'),M('Audit site nord','Mahajanga',6,9,[0,2,4],0,2,0,'planifiée'),M('Installation relais','Fianarantsoa',15,19,[1,3,5],1,5,1,'planifiée')];
+m.forEach((x,i)=>x.ref='M-'+new Date().getFullYear()+'-'+String(i+1).padStart(3,'0'));
+return{staff:s,cars:c,missions:m,n:m.length,log:[],cfg:{app:'YTD — Gestion d’équipe',name:'Administrateur',email:'admin@ytd.app',pw:null,theme:'auto'}}}
+function load(){try{D=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!D)D=seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function log(a){D.log.unshift({t:new Date().toISOString(),a});D.log=D.log.slice(0,80)}
+const now=()=>iso(0,0).slice(0,11)+new Date().toTimeString().slice(0,5);
+const eff=m=>(m.st==='terminée'||m.st==='annulée')?m.st:now()<m.start?'planifiée':now()<=m.end?'en cours':'en retard';
+const days=m=>Math.round((new Date(m.end.slice(0,10))-new Date(m.start.slice(0,10)))/864e5)+1;
+const fd=s=>s?new Date(s).toLocaleString('fr-FR',{day:'2-digit',month:'short',year:'numeric',...(s.length>10?{hour:'2-digit',minute:'2-digit'}:{})}):'—';
+const pn=id=>{const p=D.staff.find(x=>x.id===id);return p?p.p+' '+p.n:'—'},cn=id=>{const c=D.cars.find(x=>x.id===id);return c?c.mk+' ('+c.pl+')':'—'};
+const cur=()=>D.missions.filter(m=>eff(m)==='en cours'),ss=p=>p.st==='dispo'&&cur().some(m=>m.staff.includes(p.id))?'mission':p.st,carFree=c=>c.st==='ok'&&!cur().some(m=>m.car===c.id);
+const bd=(t,c)=>`<span class="b ${c||''}">${esc(t)}</span>`,ov=(a,b)=>a.start<b.end&&b.start<a.end;
+function conflicts(m){const r=[];D.missions.forEach(o=>{if(o.id===m.id||o.st==='annulée'||m.st==='annulée'||!ov(m,o))return;
+const sh=m.staff.filter(x=>o.staff.includes(x));if(sh.length)r.push(sh.map(pn).join(', ')+' déjà affecté(e) à '+o.ref+' ('+o.title+')');if(m.car&&m.car===o.car)r.push('Véhicule '+cn(m.car)+' déjà affecté à '+o.ref)});return r}
+function notifs(){const r=[],t=now();D.missions.forEach(m=>{const e=eff(m);if(e==='en retard')r.push(['red','Retour dépassé : '+m.ref+' · '+m.title]);
+if(e==='en cours')r.push(['acc','Mission en cours : '+m.ref+' · '+m.title]);if(e==='planifiée'&&new Date(m.start)-new Date(t)<1728e5)r.push(['amb','Mission imminente : '+m.ref+' · '+m.title+' ('+fd(m.start)+')']);
+conflicts(m).forEach(c=>r.push(['red','Conflit sur '+m.ref+' : '+c]))});
+D.cars.filter(c=>c.st!=='ok').forEach(c=>r.push(['amb','Véhicule indisponible : '+cn(c.id)]));return r}
+function toast(t){const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2400)}
+function closeM(){$('#ov').classList.remove('on')}function openM(h){$('#md').innerHTML=h;$('#ov').classList.add('on')}
+function ask(t,fn){openM(`<h2>Confirmer la suppression</h2><p>${t}</p><div class="ft"><button onclick="closeM()">Annuler</button><button class="dng" id="yes">Supprimer</button></div>`);$('#yes').onclick=()=>{fn();save();closeM();render();toast('Supprimé')}}
+function form(title,fields,v,fn){const body=fields.map(f=>{const val=v[f.k]??'';let i;
+if(f.t==='select')i=`<select name="${f.k}">${f.o.map(([a,b])=>`<option value="${esc(a)}"${a==val?' selected':''}>${esc(b)}</option>`).join('')}</select>`;
+else if(f.t==='area')i=`<textarea name="${f.k}" rows="3">${esc(val)}</textarea>`;
+else if(f.t==='multi')i=`<div class="chk">${f.o.map(([a,b])=>`<label><input type="checkbox" name="${f.k}" value="${a}"${(v[f.k]||[]).includes(a)?' checked':''}>${esc(b)}</label>`).join('')}</div>`;
+else i=`<input name="${f.k}" type="${f.t||'text'}" value="${esc(val)}">`;
+return `<div class="f${f.w?' w':''}"><span>${f.l}${f.r?' *':''}</span>${i}</div>`}).join('');
+openM(`<h2>${title}</h2><form id="fm"><div class="fg">${body}</div><div class="err" id="er"></div><div class="ft"><button type="button" onclick="closeM()">Annuler</button><button class="pri">Enregistrer</button></div></form>`);
+$('#fm').onsubmit=e=>{e.preventDefault();const fdm=new FormData(e.target),o={};fields.forEach(f=>o[f.k]=f.t==='multi'?fdm.getAll(f.k):(fdm.get(f.k)||'').trim());
+let er=fields.find(f=>f.r&&!(f.t==='multi'?o[f.k].length:o[f.k]));er=er?'Champ obligatoire : '+er.l:fn(o);if(er){const x=$('#er');x.innerHTML=er;x.classList.add('on');return}
+save();closeM();render();toast('Enregistré')}}
+const so=a=>a.map(x=>[x,ST[x]]),pOpt=()=>[['','—'],...D.staff.map(p=>[p.id,p.p+' '+p.n])];
+function edit(t,x){const n=!x;x=x||{};
+if(t==='p')form(n?'Ajouter une personne':'Modifier la personne',[{k:'p',l:'Prénom',r:1},{k:'n',l:'Nom',r:1},{k:'fn',l:'Fonction / poste',r:1},{k:'tel',l:'Téléphone',r:1},{k:'adr',l:'Adresse',w:1},{k:'st',l:'Statut',t:'select',o:so(['dispo','mission','conge','indispo'])},{k:'obs',l:'Observations',t:'area',w:1}],x,o=>{if(n)D.staff.push({id:uid(),add:now().slice(0,10),...o});else Object.assign(x,o);log((n?'Ajout':'Modification')+' personnel : '+o.p+' '+o.n)});
+if(t==='c')form(n?'Ajouter un véhicule':'Modifier le véhicule',[{k:'mk',l:'Marque et modèle',r:1},{k:'pl',l:'Immatriculation',r:1},{k:'ty',l:'Type'},{k:'seats',l:'Places',t:'number'},{k:'drv',l:'Chauffeur habituel'},{k:'st',l:'État',t:'select',o:Object.entries(CS)},{k:'km',l:'Kilométrage',t:'number'},{k:'mt',l:'Dernière maintenance',t:'date'},{k:'obs',l:'Observations',t:'area',w:1}],x,o=>{if(n)D.cars.push({id:uid(),...o});else Object.assign(x,o);log((n?'Ajout':'Modification')+' véhicule : '+o.pl)});
+if(t==='m')form(n?'Nouvelle mission':'Modifier la mission',[{k:'title',l:'Intitulé',r:1},{k:'lieu',l:'Lieu',r:1},{k:'adr',l:'Adresse précise'},{k:'from',l:'Point de départ'},{k:'dest',l:'Destination'},{k:'start',l:'Départ (date et heure)',t:'datetime-local',r:1},{k:'end',l:'Retour prévu (date et heure)',t:'datetime-local',r:1},{k:'staff',l:'Personnel affecté',t:'multi',o:D.staff.map(p=>[p.id,p.p+' '+p.n]),w:1,r:1},{k:'resp',l:'Responsable',t:'select',o:pOpt()},{k:'driver',l:'Chauffeur',t:'select',o:pOpt()},{k:'car',l:'Véhicule',t:'select',o:[['','Aucun'],...D.cars.map(c=>[c.id,c.mk+' · '+c.pl+(c.st!=='ok'?' ('+CS[c.st]+')':'')])]},{k:'st',l:'Statut',t:'select',o:['planifiée','en cours','terminée','annulée'].map(s=>[s,s])},{k:'rs',l:'Départ réel',t:'datetime-local'},{k:'re',l:'Retour réel',t:'datetime-local'},{k:'desc',l:'Description et objectif',t:'area',w:1},{k:'obs',l:'Observations',t:'area',w:1},{k:'report',l:'Rapport de mission',t:'area',w:1}],{st:'planifiée',...x},o=>{
+if(o.end<=o.start)return'Le retour doit être après le départ.';[o.resp,o.driver].forEach(i=>{if(i&&!o.staff.includes(i))o.staff.push(i)});
+const car=D.cars.find(c=>c.id===o.car);if(car&&car.st!=='ok'&&o.st!=='annulée')return'Véhicule non opérationnel : '+esc(car.mk)+' ('+CS[car.st]+').';
+const c=conflicts({...o,id:x.id});if(c.length)return'<b>Conflit de planning</b><br>'+c.map(esc).join('<br>');
+if(n){o.ref='M-'+new Date().getFullYear()+'-'+String(++D.n).padStart(3,'0');D.missions.push({id:uid(),...o})}else Object.assign(x,o);log((n?'Création':'Modification')+' mission : '+(o.ref||x.ref)+' '+o.title)});mFilter(x.id)}
+function mFilter(ex){const f=$('#fm'),s=f.start,en=f.end;const run=()=>{const m={start:s.value||now(),end:en.value||s.value||now()},busy=fn=>D.missions.some(y=>y.id!==ex&&y.st!=='annulée'&&ov(m,y)&&fn(y)),pb=id=>busy(y=>y.staff.includes(id)),cb=id=>busy(y=>y.car===id);
+f.querySelectorAll('input[name=staff]').forEach(i=>{const h=pb(i.value);if(h)i.checked=false;i.parentNode.hidden=h});
+['resp','driver'].forEach(k=>[...f[k].options].forEach(o=>{if(!o.value)return;const h=pb(o.value);o.hidden=o.disabled=h;if(h&&o.selected)f[k].value=''}));
+[...f.car.options].forEach(o=>{if(!o.value)return;const h=cb(o.value);o.hidden=o.disabled=h;if(h&&o.selected)f.car.value=''})};s.onchange=en.onchange=run;run()}
+function detail(t,x){let h='';
+if(t==='p'){const ms=D.missions.filter(m=>m.staff.includes(x.id));h=`<h2>${esc(x.p+' '+x.n)}</h2><dl><dt>Fonction</dt><dd>${esc(x.fn)}</dd><dt>Téléphone</dt><dd>${esc(x.tel)}</dd><dt>Adresse</dt><dd>${esc(x.adr)||'—'}</dd><dt>Statut</dt><dd>${bd(ST[ss(x)],SC[ss(x)])}</dd><dt>Ajouté le</dt><dd>${fd(x.add)}</dd><dt>Observations</dt><dd>${esc(x.obs)||'—'}</dd><dt>Missions</dt><dd>${ms.map(m=>esc(m.ref+' · '+m.title)).join('<br>')||'Aucune'}</dd></dl>`}
+if(t==='c'){const ms=D.missions.filter(m=>m.car===x.id);h=`<h2>${esc(x.mk)}</h2><dl><dt>Immatriculation</dt><dd>${esc(x.pl)}</dd><dt>Type · places</dt><dd>${esc(x.ty)||'—'} · ${esc(x.seats)||'—'}</dd><dt>Chauffeur habituel</dt><dd>${esc(x.drv)||'—'}</dd><dt>État</dt><dd>${bd(CS[x.st],CC[x.st])} ${carFree(x)?bd('Disponible','grn'):bd('Non disponible','amb')}</dd><dt>Kilométrage</dt><dd>${esc(x.km)||'—'}</dd><dt>Maintenance</dt><dd>${fd(x.mt)}</dd><dt>Observations</dt><dd>${esc(x.obs)||'—'}</dd><dt>Missions</dt><dd>${ms.map(m=>esc(m.ref+' · '+m.title+' ('+eff(m)+')')).join('<br>')||'Aucune'}</dd></dl>`}
+if(t==='m'){const e=eff(x);h=`<h2>${esc(x.ref)} · ${esc(x.title)} ${bd(e,MC[e])}</h2><dl><dt>Lieu</dt><dd>${esc(x.lieu)} ${esc(x.adr)}</dd><dt>Trajet</dt><dd>${esc(x.from)||'—'} → ${esc(x.dest)||'—'}</dd><dt>Départ</dt><dd>${fd(x.start)}</dd><dt>Retour prévu</dt><dd>${fd(x.end)}</dd><dt>Durée</dt><dd>${days(x)} jour(s)</dd><dt>Responsable</dt><dd>${esc(pn(x.resp))}</dd><dt>Chauffeur</dt><dd>${esc(pn(x.driver))}</dd><dt>Équipe (${x.staff.length})</dt><dd>${x.staff.map(i=>esc(pn(i))).join(', ')}</dd><dt>Véhicule</dt><dd>${esc(cn(x.car))}</dd><dt>Départ / retour réels</dt><dd>${fd(x.rs)} / ${fd(x.re)}</dd><dt>Description</dt><dd>${esc(x.desc)||'—'}</dd><dt>Observations</dt><dd>${esc(x.obs)||'—'}</dd><dt>Rapport</dt><dd>${esc(x.report)||'—'}</dd></dl>`}
+openM(h+`<div class="ft"><button onclick="closeM()">Fermer</button><button class="pri" onclick="edit('${t}',${t==='p'?'D.staff':t==='c'?'D.cars':'D.missions'}.find(y=>y.id==='${x.id}'))">Modifier</button></div>`)}
+function A(t,op,id){const x=(t==='p'?D.staff:t==='c'?D.cars:D.missions).find(y=>y.id===id);if(op==='v')detail(t,x);if(op==='e')edit(t,x);
+if(op==='d')ask('Supprimer « '+esc(t==='p'?x.p+' '+x.n:t==='c'?x.pl:x.ref+' '+x.title)+' » ? Cette action est définitive.',()=>{
+if(t==='p'){D.staff=D.staff.filter(y=>y!==x);D.missions.forEach(m=>{m.staff=m.staff.filter(i=>i!==id);if(m.resp===id)m.resp='';if(m.driver===id)m.driver=''})}
+if(t==='c'){D.cars=D.cars.filter(y=>y!==x);D.missions.forEach(m=>{if(m.car===id)m.car=''})}if(t==='m')D.missions=D.missions.filter(y=>y!==x);log('Suppression : '+(x.pl||x.ref||x.n))})}
+const acts=(t,id)=>`<div class="a"><button onclick="A('${t}','v','${id}')">Voir</button><button onclick="A('${t}','e','${id}')">Modifier</button><button class="dng" onclick="A('${t}','d','${id}')">Supprimer</button></div>`;
+const tbl=(h,r,t)=>r.length?`<div class="tw"><table><thead><tr>${h.map(x=>'<th>'+x+'</th>').join('')}<th></th></tr></thead><tbody>${r.join('')}</tbody></table></div>`:`<div class="card empty">${t||'Aucun résultat. Ajoutez un élément ou modifiez les filtres.'}</div>`;
+const sel=(k,o)=>`<select onchange="F.${k}=this.value;renderMain()">${o.map(([a,b])=>`<option value="${esc(a)}"${F[k]==a?' selected':''}>${esc(b)}</option>`).join('')}</select>`;
+const mt=s=>(Q?s.toLowerCase().includes(Q.toLowerCase()):true);
+const V_={
+dash(){const c=cur(),ms=D.missions,nx=ms.filter(m=>eff(m)==='planifiée').sort((a,b)=>a.start<b.start?-1:1),pe=new Set(c.flatMap(m=>m.staff));
+const S=[[D.staff.length,'Personnes'],[D.cars.length,'Véhicules'],[c.length,'Missions en cours'],[ms.filter(m=>eff(m)==='terminée').length,'Missions terminées'],[nx.length,'Missions à venir'],[pe.size,'Personnes en mission'],[D.cars.filter(carFree).length,'Véhicules disponibles']];
+const mo=[...Array(6)].map((_,i)=>{const d=new Date();d.setMonth(d.getMonth()-5+i);const k=d.toISOString().slice(0,7);return[d.toLocaleDateString('fr-FR',{month:'short'}),ms.filter(m=>m.start.slice(0,7)===k).length]}),mx=Math.max(1,...mo.map(x=>x[1]));
+const li=m=>`<div class="li"><div>${esc(m.title)}<small>${esc(m.ref)} · ${esc(m.lieu)} · ${fd(m.start)}</small></div>${bd(eff(m),MC[eff(m)])}</div>`;
+return`<div class="grid">${S.map(s=>`<div class="card stat"><b>${s[0]}</b><span>${s[1]}</span></div>`).join('')}</div><div class="two">
+<div class="card"><h3>Missions par mois</h3><div class="bars">${mo.map(x=>`<div><i style="height:${x[1]/mx*100}px"></i>${x[1]} · ${x[0]}</div>`).join('')}</div></div>
+<div class="card"><h3>Alertes</h3>${notifs().filter(n=>n[0]!=='acc').slice(0,5).map(n=>`<div class="li"><span>${esc(n[1])}</span>${bd('!',n[0])}</div>`).join('')||'<div class="empty">Aucune alerte.</div>'}</div>
+<div class="card"><h3>Prochaines missions</h3>${nx.slice(0,5).map(li).join('')||'<div class="empty">Aucune mission programmée.</div>'}</div>
+<div class="card"><h3>Dernières missions</h3>${[...ms].sort((a,b)=>a.start<b.start?1:-1).slice(0,5).map(li).join('')||'<div class="empty">Aucune mission.</div>'}</div>
+<div class="card"><h3>Équipes sur le terrain</h3>${c.map(m=>`<div class="li"><div>${esc(m.lieu)}<small>${m.staff.map(i=>esc(pn(i))).join(', ')}</small></div></div>`).join('')||'<div class="empty">Personne en mission actuellement.</div>'}</div>
+<div class="card"><h3>Véhicules affectés</h3>${c.filter(m=>m.car).map(m=>`<div class="li"><div>${esc(cn(m.car))}<small>${esc(m.ref)} · ${esc(m.lieu)}</small></div></div>`).join('')||'<div class="empty">Aucun véhicule en déplacement.</div>'}</div></div>`},
+staff(){const fns=[...new Set(D.staff.map(p=>p.fn))],r=D.staff.filter(p=>mt(p.p+' '+p.n)&&(!F.st||ss(p)===F.st)&&(!F.fn||p.fn===F.fn));
+return`<div class="tb">${sel('st',[['','Tous les statuts'],...Object.entries(ST)])}${sel('fn',[['','Toutes les fonctions'],...fns.map(f=>[f,f])])}<button class="pri" onclick="edit('p')">+ Ajouter une personne</button></div>`+tbl(['Nom','Fonction','Téléphone','Statut'],r.map(p=>`<tr><td><span class="av">${esc((p.p[0]||'')+(p.n[0]||''))}</span>${esc(p.p+' '+p.n)}</td><td>${esc(p.fn)}</td><td>${esc(p.tel)}</td><td>${bd(ST[ss(p)],SC[ss(p)])}</td><td>${acts('p',p.id)}</td></tr>`))},
+cars(){const r=D.cars.filter(c=>mt(c.mk+' '+c.pl)&&(!F.cs||c.st===F.cs));
+return`<div class="tb">${sel('cs',[['','Tous les états'],...Object.entries(CS)])}<button class="pri" onclick="edit('c')">+ Ajouter un véhicule</button></div>`+tbl(['Véhicule','Plaque','Places','État','Disponibilité'],r.map(c=>`<tr><td>${esc(c.mk)}</td><td>${esc(c.pl)}</td><td>${esc(c.seats)}</td><td>${bd(CS[c.st],CC[c.st])}</td><td>${carFree(c)?bd('Disponible','grn'):bd('Occupé / indisponible','amb')}</td><td>${acts('c',c.id)}</td></tr>`))},
+missions(){const r=D.missions.filter(m=>mt(m.ref+' '+m.title+' '+m.lieu+' '+m.dest)&&(!F.ms||eff(m)===F.ms)&&(!F.rp||m.resp===F.rp)&&(!F.dt||(m.start.slice(0,10)<=F.dt&&m.end.slice(0,10)>=F.dt))).sort((a,b)=>a.start<b.start?1:-1);
+return`<div class="tb">${sel('ms',[['','Tous les statuts'],...['planifiée','en cours','terminée','en retard','annulée'].map(s=>[s,s])])}${sel('rp',[['','Tous les responsables'],...D.staff.map(p=>[p.id,p.p+' '+p.n])])}<input type="date" value="${F.dt||''}" onchange="F.dt=this.value;renderMain()" aria-label="Date"><button class="pri" onclick="edit('m')">+ Nouvelle mission</button></div>`+tbl(['Réf.','Mission','Lieu','Départ','Durée','Équipe','Statut'],r.map(m=>`<tr><td>${esc(m.ref)}</td><td>${esc(m.title)}</td><td>${esc(m.lieu)}</td><td>${fd(m.start)}</td><td>${days(m)} j</td><td>${m.staff.length}</td><td>${bd(eff(m),MC[eff(m)])}</td><td>${acts('m',m.id)}</td></tr>`))},
+cal(){const y=calD.getFullYear(),mo=calD.getMonth(),f=new Date(y,mo,1),off=(f.getDay()+6)%7,n=new Date(y,mo+1,0).getDate(),cells=[];
+for(let i=0;i<Math.ceil((off+n)/7)*7;i++){const d=new Date(y,mo,i-off+1),k=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+cells.push(`<div class="${d.getMonth()!==mo?'o':''}">${d.getDate()}${D.missions.filter(m=>m.start.slice(0,10)<=k&&m.end.slice(0,10)>=k&&m.st!=='annulée').map(m=>`<button class="bg-${MC[eff(m)]||'mut'}" onclick="A('m','v','${m.id}')">${esc(m.title)}</button>`).join('')}</div>`)}
+const up=D.missions.filter(m=>m.st!=='annulée').flatMap(m=>[[m.start,'Départ',m],[m.end,'Retour',m]]).filter(x=>x[0]>=now()).sort((a,b)=>a[0]<b[0]?-1:1).slice(0,8);
+return`<div class="tb"><button onclick="calD.setMonth(calD.getMonth()-1);renderMain()">‹</button><b>${calD.toLocaleDateString('fr-FR',{month:'long',year:'numeric'})}</b><button onclick="calD.setMonth(calD.getMonth()+1);renderMain()">›</button><span style="color:var(--mut)">Bleu : planifiée · turquoise : en cours · vert : terminée · rouge : retard</span></div><div class="cal">${['L','M','M','J','V','S','D'].map(d=>`<div class="h">${d}</div>`).join('')}${cells.join('')}</div><div class="card" style="margin-top:14px"><h3>Chronologie des départs et retours</h3>${up.map(x=>`<div class="li"><div>${x[1]} · ${esc(x[2].title)}<small>${esc(x[2].lieu)}</small></div><span>${fd(x[0])}</span></div>`).join('')||'<div class="empty">Rien à venir.</div>'}</div>`},
+hist(){const dp=p=>D.missions.filter(m=>m.st!=='annulée'&&eff(m)!=='planifiée'&&m.staff.includes(p.id)).reduce((a,m)=>a+days(m),0);
+return`<div class="two"><div><h3>Jours travaillés par personne</h3>${tbl(['Personne','Missions','Jours'],D.staff.map(p=>`<tr><td>${esc(p.p+' '+p.n)}</td><td>${D.missions.filter(m=>m.staff.includes(p.id)&&m.st!=='annulée').length}</td><td>${dp(p)}</td><td></td></tr>`))}</div>
+<div><h3>Déplacements par véhicule</h3>${tbl(['Véhicule','Déplacements'],D.cars.map(c=>`<tr><td>${esc(c.mk+' · '+c.pl)}</td><td>${D.missions.filter(m=>m.car===c.id&&m.st!=='annulée').length}</td><td></td></tr>`))}</div></div><h3>Toutes les missions</h3>`+tbl(['Réf.','Mission','Équipe','Véhicule','Dates','Statut'],[...D.missions].sort((a,b)=>a.start<b.start?1:-1).map(m=>`<tr><td>${esc(m.ref)}</td><td>${esc(m.title)}</td><td>${m.staff.map(i=>esc(pn(i))).join(', ')}</td><td>${esc(cn(m.car))}</td><td>${fd(m.start)} → ${fd(m.end)}</td><td>${bd(eff(m),MC[eff(m)])}</td><td><button onclick="A('m','v','${m.id}')">Fiche</button></td></tr>`))},
+notifs(){const n=notifs();return`<div class="card">${n.map(x=>`<div class="li"><span>${esc(x[1])}</span>${bd(x[0]==='red'?'Urgent':x[0]==='amb'?'Attention':'Info',x[0])}</div>`).join('')||'<div class="empty">Aucune notification.</div>'}</div>`},
+settings(){return`<div class="two"><div class="card"><h3>Application et administrateur</h3><form onsubmit="return cfg(event)"><div class="f"><span>Nom de l’application</span><input name="app" value="${esc(D.cfg.app)}"></div><br><div class="f"><span>Nom de l’administrateur</span><input name="name" value="${esc(D.cfg.name)}"></div><br><div class="f"><span>E-mail</span><input name="email" type="email" value="${esc(D.cfg.email)}"></div><br><div class="f"><span>Affichage</span><select name="theme">${[['auto','Automatique'],['light','Clair'],['dark','Sombre']].map(([a,b])=>`<option value="${a}"${D.cfg.theme===a?' selected':''}>${b}</option>`).join('')}</select></div><div class="ft"><button class="pri">Enregistrer</button></div></form></div>
+<div class="card"><h3>Changer le mot de passe</h3><form onsubmit="return pw(event)"><div class="f"><span>Mot de passe actuel</span><input name="o" type="password" required></div><br><div class="f"><span>Nouveau mot de passe (8 caractères minimum)</span><input name="n" type="password" minlength="8" required></div><div class="err" id="pe"></div><div class="ft"><button class="pri">Mettre à jour</button></div></form></div>
+<div class="card"><h3>Journal d’activité</h3>${D.log.slice(0,15).map(l=>`<div class="li"><span>${esc(l.a)}</span><small>${fd(l.t.slice(0,16))}</small></div>`).join('')||'<div class="empty">Aucune activité enregistrée.</div>'}</div>
+<div class="card"><h3>Données</h3><p>Réinitialise toutes les données avec les exemples de départ.</p><button class="dng" onclick="ask('Remplacer toutes les données par les données de démonstration ?',()=>{const c=D.cfg;D=seed();D.cfg=c})">Réinitialiser</button></div></div>`}};
+async function cfg(e){e.preventDefault();const f=new FormData(e.target);Object.assign(D.cfg,{app:f.get('app'),name:f.get('name'),email:f.get('email'),theme:f.get('theme')});log('Paramètres modifiés');save();theme();render();toast('Enregistré');return false}
+async function pw(e){e.preventDefault();const f=new FormData(e.target),x=$('#pe');if(await sha(f.get('o'))!==D.cfg.pw){x.textContent='Mot de passe actuel incorrect.';x.classList.add('on');return false}
+D.cfg.pw=await sha(f.get('n'));log('Mot de passe modifié');save();e.target.reset();x.classList.remove('on');toast('Mot de passe mis à jour');return false}
+function theme(){const t=D.cfg.theme;if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t)}
+function go(v){V=v;Q='';F={};document.querySelector('aside')?.classList.remove('on');render()}
+function renderMain(){$('#main').innerHTML=V_[V]();const n=notifs().length;$('#bell').textContent=n}
+function render(){if(!authed)return loginView();const t=NAV.find(n=>n[0]===V)[1];
+$('#root').innerHTML=`<div id="app"><aside><div class="logo">Y<i>T</i>D</div>${NAV.map(n=>`<button class="${V===n[0]?'on':''}" onclick="go('${n[0]}')">${n[1]}${n[0]==='notifs'?'<span class="cnt" id="bell"></span>':''}</button>`).join('')}</aside>
+<div class="col"><header><button id="burger" onclick="document.querySelector('aside').classList.toggle('on')" aria-label="Menu">☰</button><h1>${t}</h1><input id="q" placeholder="Rechercher…" value="${esc(Q)}" oninput="Q=this.value;renderMain()" aria-label="Rechercher"><div id="menu"><button onclick="$('#pm').style.display=$('#pm').style.display==='block'?'none':'block'">${esc(D.cfg.name)}</button><div id="pm"><button style="width:100%" onclick="authed=false;try{sessionStorage.removeItem('ytdS')}catch(e){}render()">Se déconnecter</button></div></div></header><div id="main"></div></div></div>`;renderMain()}
+function loginView(){document.title=D.cfg.app;$('#root').innerHTML=`<div id="login"><div class="card"><div class="logo">Y<i style="color:var(--acc);font-style:normal">T</i>D</div><p>Gestion d’équipe · connexion administrateur</p><form id="lf"><label><div class="f"><span>Identifiant ou e-mail</span></div><input name="u" autocomplete="username" required></label><label><div class="f"><span>Mot de passe</span></div><input name="p" type="password" autocomplete="current-password" required></label><div class="err" id="le"></div><button class="pri" style="width:100%;margin-top:12px">Se connecter</button><p style="margin-top:14px;font-size:12.5px">Démonstration : admin / admin123</p></form></div></div>`;
+$('#lf').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),u=f.get('u').trim().toLowerCase();
+if((u==='admin'||u===D.cfg.email.toLowerCase())&&await sha(f.get('p'))===D.cfg.pw){authed=true;try{sessionStorage.setItem('ytdS','1')}catch(e){}log('Connexion');save();render()}else{$('#le').textContent='Identifiant ou mot de passe incorrect.';$('#le').classList.add('on')}}}
+document.addEventListener('click',e=>{if(e.target.id==='ov')closeM()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+(async()=>{load();if(!D.cfg.pw){D.cfg.pw=await sha('admin123');save()}theme();try{authed=sessionStorage.getItem('ytdS')==='1'}catch(e){}render()})();
+</script></body></html>
